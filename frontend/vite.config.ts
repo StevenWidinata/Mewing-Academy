@@ -1,15 +1,36 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { copyFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // On GitHub Pages the app is served from /<repo>/. Set BASE_PATH in CI.
 const base = process.env.BASE_PATH ?? '/';
+
+/**
+ * GitHub Pages shows 404.html for unknown paths like /quiz. Making it a copy of
+ * index.html lets the app load and send the child to /#/quiz (see deepLink.ts).
+ */
+function spaFallback(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'spa-404-fallback',
+    apply: 'build',
+    configResolved(c) {
+      outDir = resolve(c.root, c.build.outDir);
+    },
+    async closeBundle() {
+      await copyFile(resolve(outDir, 'index.html'), resolve(outDir, '404.html'));
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   base,
   plugins: [
     react(),
+    spaFallback(),
     VitePWA({
       // A new version waits until the child taps "Update" (UpdatePrompt), so a
       // round in progress is never reloaded away under them.

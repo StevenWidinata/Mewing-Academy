@@ -7,12 +7,21 @@ import type { Difficulty, Lang, MemoryRound, Question, TutorReply } from '../../
  * Talks to the backend, but falls back to the same shared generators in the
  * browser if the API is unreachable. The site is fully playable offline.
  */
+// The public site has no backend. After the first failed call, stop asking for
+// the rest of the visit, so a new round never waits on a request that will fail.
+let backendMissing = false;
+
 async function tryFetch<T>(url: string, init?: RequestInit): Promise<T | null> {
+  if (backendMissing) return null;
   try {
     const res = await fetch(url, { ...init, signal: AbortSignal.timeout(4000) });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      backendMissing = true;
+      return null;
+    }
     return (await res.json()) as T;
   } catch {
+    backendMissing = true;
     return null;
   }
 }

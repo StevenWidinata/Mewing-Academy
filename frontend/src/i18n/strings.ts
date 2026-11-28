@@ -23,6 +23,7 @@ export const STRINGS = {
   navAbout: { en: 'About', id: 'Tentang' },
   navSettings: { en: 'Settings', id: 'Pengaturan' },
   skipToContent: { en: 'Skip to content', id: 'Lewati ke konten' },
+  calmMode: { en: 'Calm mode (fewer moving pictures)', id: 'Mode tenang (lebih sedikit gambar bergerak)' },
 
   // Home
   heroPlay: { en: 'Start Playing', id: 'Mulai Bermain' },
@@ -232,6 +233,7 @@ export const STRINGS = {
   mewySad: { en: 'Nice try! Let’s keep learning.', id: 'Sudah bagus! Ayo terus belajar.' },
   readAloud: { en: 'Read aloud', id: 'Bacakan' },
   settingsAutoRead: { en: 'Read questions aloud automatically', id: 'Bacakan soal otomatis' },
+  settingsReadUi: { en: 'Read menus and buttons aloud', id: 'Bacakan menu dan tombol' },
   settingsSpeechRate: { en: 'Read-aloud speed', id: 'Kecepatan membaca' },
   settingsSpeechRateDesc: { en: 'How fast Mewy talks. Pick one to hear a sample.', id: 'Seberapa cepat Mewy berbicara. Pilih satu untuk mendengar contoh.' },
   speechSample: { en: 'Hi! I am Mewy. What color is the sky?', id: 'Halo! Aku Mewy. Apa warna langit?' },
@@ -296,6 +298,10 @@ export const STRINGS = {
   settingsMusicDesc: { en: 'Retro background music while you play.', id: 'Musik latar retro saat bermain.' },
   settingsMusicVolumeDesc: { en: 'How loud the music is.', id: 'Seberapa keras musiknya.' },
   settingsAutoReadDesc: { en: 'Mewy reads every new question and its answers out loud.', id: 'Mewy membacakan setiap soal baru dan jawabannya.' },
+  settingsReadUiDesc: {
+    en: 'For children who are still learning to read: Mewy says the name of a menu or button when you point at it or move to it with the keyboard.',
+    id: 'Untuk anak yang masih belajar membaca: Mewy menyebutkan nama menu atau tombol saat ditunjuk atau dipilih dengan keyboard.',
+  },
   settingsHoldSpeedDesc: { en: 'How long to keep your fingers still before the answer counts.', id: 'Berapa lama jari harus diam sebelum jawaban dihitung.' },
   settingsBoss: { en: 'Boss battles', id: 'Pertarungan bos' },
   settingsBossDesc: { en: 'Right answers knock down a boss in the Hand Quiz. Turn off for a calmer quiz.', id: 'Jawaban benar menjatuhkan bos di Kuis Tangan. Matikan untuk kuis yang lebih tenang.' },

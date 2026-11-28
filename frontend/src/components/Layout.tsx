@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { sfx } from '../lib/sound';
 import { useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
@@ -14,6 +14,8 @@ import { stageFor } from '../lib/mewyStage';
 import { BreakReminder } from './BreakReminder';
 import { TitleScreen } from './TitleScreen';
 import { MobileMenu, NavBar } from './NavBar';
+import { ReadUiAloud } from './ReadUiAloud';
+import { isGameRoute } from '../lib/gameRoutes';
 
 const STARTED_KEY = 'mewing.started';
 
@@ -22,6 +24,9 @@ export function Layout() {
   const { stars, bestStreak } = useProgress();
   useCardTilt();
   useMusic();
+  // Focus mode: while a game is on screen, hide the moving background and the
+  // corner Mewy so nothing competes with the question.
+  const focus = isGameRoute(useLocation().pathname);
   const [started, setStarted] = useState(() => sessionStorage.getItem(STARTED_KEY) === '1');
   const start = useCallback(() => {
     sessionStorage.setItem(STARTED_KEY, '1');
@@ -33,7 +38,8 @@ export function Layout() {
 
   return (
     <>
-    <FunBackground />
+    {!focus && <FunBackground />}
+    <ReadUiAloud />
     <div className="app-shell" style={{ maxWidth: 1100, margin: '0 auto', padding: '1rem' }}>
       <a href="#main" className="btn skip-link">{tr('skipToContent')}</a>
 
@@ -48,6 +54,17 @@ export function Layout() {
 
         <div className="site-header__tools">
           <MusicButton />
+          <button
+            type="button"
+            className="btn btn--ghost"
+            style={{ fontSize: '0.7rem' }}
+            aria-pressed={settings.reduceMotion}
+            aria-label={tr('calmMode')}
+            title={tr('calmMode')}
+            onClick={() => set('reduceMotion', !settings.reduceMotion)}
+          >
+            {settings.reduceMotion ? '🌙' : '✨'}
+          </button>
           <span className="pixel-panel site-header__stars" aria-label={`${stars} ${tr('progressTotal')}`}>
             ⭐ {stars}
           </span>
@@ -72,7 +89,7 @@ export function Layout() {
       </main>
       <RewardToast />
       <BreakReminder />
-      <WatcherMewy />
+      {!focus && <WatcherMewy />}
       <PawTrail />
 
       <footer className="site-footer">
