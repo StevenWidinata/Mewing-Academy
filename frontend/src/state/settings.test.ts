@@ -11,6 +11,7 @@ const changed: Settings = {
   sound: false,
   sfxVolume: 0.2,
   autoRead: true,
+  readUi: true,
   speechRate: 'fast',
   music: true,
   musicVolume: 1,

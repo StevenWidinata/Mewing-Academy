@@ -190,6 +190,11 @@ function SoundTab() {
         <Toggle on={settings.autoRead} onToggle={() => set('autoRead', !settings.autoRead)} label={tr('settingsAutoRead')} {...onOff} />
       </Row>
       {canSpeak && (
+        <Row label={`🗣️ ${tr('settingsReadUi')}`} desc={tr('settingsReadUiDesc')}>
+          <Toggle on={settings.readUi} onToggle={() => set('readUi', !settings.readUi)} label={tr('settingsReadUi')} {...onOff} />
+        </Row>
+      )}
+      {canSpeak && (
         <Row label={`🗣️ ${tr('settingsSpeechRate')}`} desc={tr('settingsSpeechRateDesc')}>
           {SPEECH_RATES.map((r) => (
             <Choice

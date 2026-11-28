@@ -3912,3 +3912,18 @@ main > section > h1:first-child::after {
   font-size: 0.8rem;
   color: var(--accent);
 }
+
+/* ---- Bigger menu icons: children who cannot read yet find pages by picture ---- */
+.navbar__item > span[aria-hidden='true']:not(.navbar__caret) {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.navbar__link > span[aria-hidden='true'] {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.mobile-menu__link > span[aria-hidden='true'],
+.mobile-menu__group h2 > span[aria-hidden='true'] {
+  font-size: 1.6rem;
+  line-height: 1;
+}

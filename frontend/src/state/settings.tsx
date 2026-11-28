@@ -23,6 +23,8 @@ export interface Settings {
   /** Sound effects volume, 0..1. */
   sfxVolume: number;
   autoRead: boolean;
+  /** Read menu items and buttons aloud when they are pointed at or focused. */
+  readUi: boolean;
   /** How fast questions are read aloud. */
   speechRate: SpeechRate;
   /** 8-bit background music (off by default). */
@@ -61,6 +63,7 @@ const DEFAULTS: Settings = {
   sound: true,
   sfxVolume: 1,
   autoRead: false,
+  readUi: false,
   speechRate: 'normal',
   music: false,
   musicVolume: 0.4,
@@ -80,7 +83,7 @@ const DEFAULTS: Settings = {
 const KEY = 'mewing.settings.v1';
 
 /** Newer on/off settings: a broken stored value falls back to the default. */
-const BOOL_KEYS = ['bossBattles', 'hints', 'colorLetters', 'confirmLeave'] as const satisfies readonly (keyof Settings)[];
+const BOOL_KEYS = ['bossBattles', 'hints', 'colorLetters', 'confirmLeave', 'readUi'] as const satisfies readonly (keyof Settings)[];
 
 /** A stored 0..1 volume, or the default if it is missing or broken. */
 function volume(v: unknown, fallback: number): number {

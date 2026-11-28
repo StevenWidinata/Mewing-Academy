@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { FurId } from '../state/rewards';
+import { isGameRoute } from '../lib/gameRoutes';
 import { useSettings } from '../state/settings';
 import { CatToss, type TossCat } from './CatToss';
 import { Mewy } from './Mewy';
@@ -59,7 +60,7 @@ export function FunBackground() {
     setToss(null);
     window.setTimeout(() => setTossed(null), 1500);
   }, []);
-  const busy = pathname.startsWith('/quiz') || pathname.startsWith('/memory') || pathname.startsWith('/daily');
+  const busy = isGameRoute(pathname);
   const still = settings.reduceMotion || busy;
 
   useEffect(() => {
