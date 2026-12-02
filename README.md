@@ -10,75 +10,424 @@ The project aims to make learning accessible to children of any background,
 ability, or learning need.
 
 Play it at https://stevenwidinata.github.io/Mewing-Academy/ (GitHub Pages) or
-https://mewing-academy-beta.vercel.app (Vercel). If you have opened it before,
-press **Update** on the "new version is ready" bar to load the latest version.
+https://mewing-academy-beta.vercel.app (Vercel).
 
-**How to use the app:** see the [instruction manual](docs/INSTRUCTION_MANUAL.md).
+## Contents
 
-## Quick start
+Instruction manual
 
-You need Node 20 or newer.
+1. [What you need](#1-what-you-need)
+2. [Opening the app](#2-opening-the-app)
+3. [Finding your way around](#3-finding-your-way-around)
+4. [Answering with your fingers](#4-answering-with-your-fingers)
+5. [The games](#5-the-games)
+6. [Stars, items, and rewards](#6-stars-items-and-rewards)
+7. [Settings](#7-settings)
+8. [Parents & Teachers corner](#8-parents--teachers-corner)
+9. [Saving and moving progress](#9-saving-and-moving-progress)
+10. [Troubleshooting](#10-troubleshooting)
+11. [Running the project on your own computer](#11-running-the-project-on-your-own-computer)
+12. [Privacy](#12-privacy)
+13. [Menu names in both languages](#menu-names-in-both-languages)
+
+How it is built
+
+- [The AI](#the-ai)
+- [Offline use and deployment](#offline-use-and-deployment)
+- [Architecture](#architecture)
+- [Accessibility and usability (HCI)](#accessibility-and-usability-hci)
+- [Project context (coursework)](#project-context-coursework)
+- [Tests](#tests)
+
+## Instruction manual
+
+This part explains how to open Mewing Academy, play each game, and change the
+settings. It is written for parents, teachers, and anyone testing the app. A
+child under 10 will usually need a grown-up for the first visit, mainly to turn
+on the camera and set the parent PIN.
+
+Button names are given in English. The Bahasa Indonesia names are in
+[Menu names in both languages](#menu-names-in-both-languages).
+
+### 1. What you need
+
+- A recent version of Chrome, Edge, Firefox, or Safari on a laptop, desktop,
+  tablet, or phone.
+- A webcam or front camera, if you want to answer with your fingers. Without a
+  camera, every game still works by tapping, clicking, or using the keyboard.
+- An internet connection the first time. After that the app also works offline
+  (see [Installing the app](#installing-the-app)).
+- Good light in front of the child, not behind them. A window behind the child
+  makes the hand hard for the camera to see.
+
+### 2. Opening the app
+
+Open one of these links:
+
+- https://stevenwidinata.github.io/Mewing-Academy/ (GitHub Pages)
+- https://mewing-academy-beta.vercel.app (Vercel)
+
+The Home page opens with Mewy, the yellow cat, and a **Start Playing** button.
+Press it to go to the list of games.
+
+If a bar says "A new version of Mewing Academy is ready!", press **Update** to
+load the newest version. **Later** hides the bar so a round in progress is not
+interrupted.
+
+#### Installing the app
+
+In Chrome or Edge, open the browser menu and choose the install option (on a
+phone: **Add to Home screen**). The app then opens in its own window. The
+pages are saved for offline use, and the camera AI files are saved the first
+time the camera is used.
+
+### 3. Finding your way around
+
+The menu bar at the top has these entries:
+
+| Menu entry | Pages inside |
+|---|---|
+| Home | The start page, the streak card, and Mewy's suggestion for what to play next |
+| Play | Hand Quiz, Memory, Daily Challenge |
+| Learn | Lessons, Ask Mewy, How AI Works, About |
+| Me | Mewy's Closet, My Stars, Settings |
+| Parents & Teachers | The grown-up corner (see [section 8](#8-parents--teachers-corner)) |
+
+On a phone the entries are behind the **Menu** button.
+
+The header also has three small controls:
+
+- The star counter shows the total number of stars.
+- The calm mode button (a sparkle, or a moon when calm mode is on) turns off
+  moving pictures with one tap.
+- The language button shows **EN** or **ID** with a flag. Press it to switch
+  between English and Bahasa Indonesia.
+
+The **Parents & Teachers** link is also at the bottom of every page.
+
+Keyboard users can press Tab once on any page to reach **Skip to content**,
+which jumps past the menu.
+
+### 4. Answering with your fingers
+
+The Hand Quiz, Memory, and Daily Challenge all accept finger answers.
+
+1. Start a game and press **Turn on camera**.
+2. The browser asks for permission to use the camera. Choose **Allow**.
+3. The first time, a short practice asks the child to show 1, 2, 3, then 4
+   fingers. It can be skipped with **Skip practice**.
+4. Hold one hand up like a high-five, palm facing the camera, about one big
+   step away from it.
+
+| Fingers up | Answer |
+|---|---|
+| 1 (index finger) | A |
+| 2 | B |
+| 3 | C |
+| 4 | D |
+| Open hand (all 5) | No answer |
+| Fist | No answer |
+
+The thumb is not counted. Fingers pick the letter, not the number: in a
+counting question where the answer is "3" printed on button A, the child shows
+1 finger.
+
+Keep the hand still until the bar under the camera fills up. This takes 1.2
+seconds. If that is too fast or too slow for the child, change it in
+**Settings > Play > Hold fingers still for** (Fast is 0.8 s, Slow is 1.8 s).
+
+Every 5 right answers given with the camera earn 1 bonus star.
+
+Instead of fingers, the child can also:
+
+- tap or click an answer button,
+- press **1**, **2**, **3**, **4** or **A**, **B**, **C**, **D** on the keyboard.
+
+Press **Turn off camera** to stop the camera.
+
+### 5. The games
+
+#### Hand Quiz
+
+1. Choose a topic. There are 16: Counting, Plus & Minus, Skip Counting, Time &
+   Clocks, Patterns, Colors, Shapes, Letters, Opposites, Animals, Fruits &
+   Veggies, My Body, Feelings, Weather, Vehicles, and Space.
+2. Choose a level: **Easy**, **Medium**, or **Hard**.
+3. Choose how many questions: 5, 10, or 15.
+4. Answer each question with your fingers, a tap, or the keyboard.
+
+During the quiz:
+
+- **Read aloud** reads the question and answers out loud.
+- **Hint** (the light bulb) crosses out one wrong answer. It can be used once
+  per round.
+- With boss battles on, each right answer knocks down part of a boss.
+- After a wrong answer, **Why?** explains the right answer and links to the
+  lesson.
+
+At the end of the round you see the score, the list of answers (**My answers**),
+and the items you earned. If the child scored 80% or more, Mewy suggests the
+next level. At 40% or less, Mewy suggests an easier one.
+
+#### Fix my mistakes
+
+Questions the child got wrong are saved. Press **Fix my mistakes** after a
+round, on Home, or on the My Stars page to try them again. A question disappears from
+the list once it is answered correctly.
+
+#### Lessons
+
+Lessons are short picture lessons on an island map, one island per topic.
+
+1. Open **Learn > Lessons** and pick a topic, then a lesson.
+2. Move through the steps with **Next**. **Read to me** reads the step aloud.
+3. **Want to know more?** shows extra detail, and **Common mistakes** lists
+   errors children often make.
+4. The lesson ends with a **Quick check** question.
+5. **Practice in the quiz** opens a Hand Quiz on the same topic.
+
+Five right answers in a topic plant a flag on its island. Each island also has
+three level stars, one each for Easy, Medium, and Hard. A level star lights up
+after a Hand Quiz round of at least 5 questions on that topic and level with a
+score of 80% or more.
+
+#### Memory
+
+1. Press **Start**. A picture appears, for example a few apples.
+2. Look carefully until the picture is hidden.
+3. Answer questions about it from memory, such as how many apples there were
+   or what color they were.
+
+#### Daily Challenge
+
+Five mixed questions from different topics, the same for every player on the
+same day. Finishing them gives 2 bonus stars. You can play it once a day; after
+that the page says "Done for today!".
+
+#### Ask Mewy
+
+Type a question in the box and press **Send**. Mewy answers questions about the
+lesson topics (for example "what is a triangle?") and solves simple sums such
+as "5 + 3". If Mewy does not know the answer, it suggests questions it can
+answer. Mewy will not talk about personal information.
+
+On the public websites Mewy uses its built-in answers. A "Smart Mewy" badge
+appears only when the project runs with its own server and an AI key (see
+[section 11](#11-running-the-project-on-your-own-computer)).
+
+#### About
+
+The About page explains who the app is for and how it keeps children safe. It
+is written for children and grown-ups to read together.
+
+#### How AI Works
+
+This page explains, in words a child can follow, how the camera sees fingers
+and how Mewy picks an answer. Read it together with the child before the first
+camera game.
+
+### 6. Stars, items, and rewards
+
+| Reward | How to get it |
+|---|---|
+| Stars | 1 star for each right answer, 2 bonus stars for the Daily Challenge, 1 bonus star for every 5 right camera answers |
+| Topic badges | Bronze at 5, silver at 15, gold at 30 right answers in a topic |
+| Certificate | Unlocks with the gold badge. On **My Stars**, open the topic's **Certificate**, type the child's name, then **Print / Save as PDF** (A4 landscape) |
+| Stickers | For milestones such as the first right answer, beating a boss, playing 3 days in a row, or trying all 16 topics. They are kept in the **Sticker book** on My Stars |
+| Bag items | Finishing a round gives 1 item, 80% or more gives 2, a perfect round gives 3. Each topic has its own item (for example a Crayon for Colors), Memory gives Memory Crystals, and the Daily Challenge gives Golden Tickets |
+| Golden Tickets from streaks | The first time a 3, 7, 14, or 30-day streak is reached: +1, +2, +3, or +5 tickets |
+
+#### Day streak and the weekly goal
+
+The day streak counts how many days in a row the child has answered at least
+one question. The streak card on Home shows the current streak, whether today
+already counts, and the next streak gift.
+
+The weekly goal is 3 play days a week. Once a week, one missed day is forgiven
+by the streak shield, so the streak does not drop back to zero.
+
+Mewy grows up with the child's best streak: Baby Kitten, Kitten (3 days), Teen
+Cat (7), Grown-up Cat (14), and Legend Cat (30).
+
+#### Mewy's Closet
+
+Open **Me > Mewy's Closet** to dress Mewy. Outfits and fur colors are bought
+with bag items: press **Buy**, check the price, then **Yes, buy**. Fur colors
+also need a certain number of stars before they can be bought. Press **Wear**
+to put an item on Mewy.
+
+### 7. Settings
+
+Open **Me > Settings**. Settings are saved in the browser and stay after the
+page is closed. They are split into five tabs.
+
+**Display**
+
+| Setting | What it does |
+|---|---|
+| Language | English or Bahasa Indonesia for buttons, questions, and read-aloud |
+| Look | Background theme: Sky Blue (default), Mint Green, Sunset Peach, or Night Sky (dark) |
+| Text size | Three sizes |
+| High contrast | Dark background with strong colors |
+| Easy-to-read font | Replaces the pixel letters with Atkinson Hyperlegible, a simple and clear font |
+| Calm mode | Turns off shaking, floating, and confetti. It also turns on by itself if the device is set to reduce motion |
+| Paw cursor | A cat paw mouse pointer that leaves paw prints |
+
+**Sound**
+
+| Setting | What it does |
+|---|---|
+| Sounds and sound effects volume | Sounds for right answers, wrong answers, and rewards |
+| 8-bit music and music volume | Retro background music |
+| Read questions aloud automatically | Mewy reads every new question and its answers |
+| Read menus and buttons aloud | For children who cannot read yet. Mewy says the name of a menu or button when it is pointed at, touched, or reached with the keyboard |
+| Read-aloud speed | Slow, normal, or fast. Picking one plays a sample |
+
+**Play**
+
+| Setting | What it does |
+|---|---|
+| Hold fingers still for | Fast (0.8 s), Normal (1.2 s), or Slow (1.8 s) |
+| Camera practice | **Play it again** repeats the finger practice next time the camera turns on |
+| Boss battles | Turn off for a calmer quiz |
+| Hint button | Shows or hides the hint |
+| Color-blind helper | Puts the first letter of the color on colored shapes (R for red, B for blue) |
+| Ask before leaving a round | Asks the child to confirm before leaving a quiz halfway, so answers are not lost by accident |
+
+**Help** explains each setting in plain words.
+
+**Save** holds the backup buttons (see [section 9](#9-saving-and-moving-progress))
+and **Restore default settings**, which resets the settings but keeps progress,
+language, and the closet.
+
+### 8. Parents & Teachers corner
+
+Open **Parents & Teachers** from the menu bar or from the link at the bottom of
+any page.
+
+#### First visit
+
+1. Create a 4-digit parent PIN and type it again. Pick a PIN the child does not
+   know.
+2. The app shows a recovery code once. Write it down or take a photo, keep it
+   away from the child, then press **I saved the code**.
+
+#### What the corner shows
+
+- Accuracy for each topic, marked as Strong, Doing fine, Needs practice, or
+  Just started, with an arrow showing whether it is improving, steady, or
+  dropping.
+- The weakest topic, with a suggestion of what to practise.
+- A chart of accuracy over time for the topic you pick.
+
+#### Grown-up settings
+
+| Setting | What it does |
+|---|---|
+| Lock now | Closes the corner straight away |
+| Change PIN | Needs the current PIN |
+| Break reminder | After 15, 20, or 30 minutes of play, Mewy asks for a 1-minute stretch break. Only time with the app open counts |
+| Recovery code | Make a new code. The old one stops working |
+| Reset all progress | Deletes all stars, the streak, badges, outfits, and play history on this device. It cannot be undone. You must enter the PIN and type RESET |
+
+#### Forgot the PIN?
+
+Press **Forgot the PIN?** and enter the recovery code to set a new PIN. Without
+the code, a grown-up solves two sums (a calculator is fine) and the PIN is
+removed after a 24-hour wait. A notice about the request is shown in the corner,
+so other grown-ups can see it. Entering the right PIN during those 24 hours
+cancels the reset.
+
+### 9. Saving and moving progress
+
+Progress is stored only in this browser on this device. It is lost if the
+browser data is cleared, and it does not follow the child to another computer.
+To keep a copy:
+
+1. Go to **Settings > Save** and press **Download** under **Download backup**.
+   This saves a file with the stars, stickers, closet, and settings.
+2. On the other device, open **Settings > Save**, press **Choose file** under
+   **Load backup**, and pick the file.
+3. Confirm with **Yes, load it**. This replaces the progress on that device.
+
+The parent PIN is not included in the backup.
+
+### 10. Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| "Camera is off" after pressing Turn on camera | The browser blocked the camera. Click the camera or lock icon in the address bar, allow the camera, and reload the page |
+| "Camera needs a secure (https://) link" | Open the app with an `https://` address, or with `http://localhost` when running it yourself |
+| "No camera found on this device" | Connect a webcam, or answer by tapping |
+| "The camera is busy in another app" | Close Zoom, Teams, or any other app using the camera, then try again |
+| "I cannot see your hand yet" | Move the hand into the middle of the picture, turn on a light in front of the child, and keep the background plain |
+| The wrong letter is picked | Spread the fingers apart, face the palm to the camera, and keep the thumb folded. Choose a slower hold time in Settings |
+| "Too many fingers" | Only one hand should be in front of the camera |
+| No sound when reading aloud | Check that the device is not muted and that **Sounds** is on. Some browsers need a tap on the page before they will speak |
+| "Oops! Mewy tripped." | Press **Reload**. Stars are safe |
+| Stars disappeared | The browser data was probably cleared. Load a backup if you made one |
+
+### 11. Running the project on your own computer
+
+You need Node.js 20 or newer.
 
 ```bash
-# install both apps (also downloads the on-device AI models, ~11 MB)
-npm run setup
-
-# run the frontend + backend together
-npm run dev
+git clone https://github.com/StevenWidinata/Mewing-Academy.git
+cd Mewing-Academy
+npm run setup   # installs both apps and downloads the camera AI models (about 11 MB)
+npm run dev     # starts the website and the server together
 ```
 
-Then open http://localhost:5173. The API runs on http://127.0.0.1:4000.
+Open http://localhost:5173. The server runs on http://127.0.0.1:4000.
 
-Other scripts:
+To let Mewy answer with a large language model, copy `backend/.env.example` to
+`backend/.env` and set `MEWING_LLM_API_KEY`. Any OpenAI-compatible service
+works. Without a key Mewy uses its built-in answers.
+
+Other commands:
 
 ```bash
-npm run build   # production build of the frontend
-npm test        # frontend + backend + shared-logic tests
-npm run lint    # frontend lint
+npm test        # runs the tests
+npm run lint    # checks the frontend code
+npm run build   # builds the website for publishing
 ```
 
-The first run downloads two MediaPipe models into `frontend/public/models`. If
-you are offline, the camera features are turned off, but every game still works
-by tapping answers or pressing the number keys 1 to 4.
+### 12. Privacy
 
-## How you play
+- The camera picture is processed inside the browser. No video, picture, or
+  sound is sent to a server or saved.
+- There are no accounts and no tracking.
+- Stars, settings, and the parent PIN are stored only in the browser on this
+  device.
+- The camera AI model and the fonts come from the Mewing Academy website
+  itself, not from another company's server.
 
-There are 16 topics, each with 3 levels: Counting, Plus & Minus, Skip Counting,
-Time & Clocks, Patterns, Colors, Shapes, Letters, Opposites, Animals, Fruits &
-Veggies, My Body, Feelings, Weather, Vehicles, and Space.
+### Menu names in both languages
 
-- **Hand Quiz.** A question appears and the child holds up fingers to answer:
-  1 finger is A, 2 is B, 3 is C, 4 is D. The thumb is not counted. The answer
-  counts once the hand stays still until the bar fills (1.2 s by default, or
-  0.8 s or 1.8 s in Settings). A short practice runs the first time the camera
-  is used. Boss battles and a hint button can be turned on or off.
-- **Lessons.** Short picture lessons on an island map. Five right answers in a
-  topic plant a flag on its island.
-- **Memory.** The child looks at a scene, for example a few apples, and then
-  answers how many there were and what color they were.
-- **Daily Challenge.** Five mixed questions a day, with bonus stars.
-- **Ask Mewy.** The child types a question. Mewy answers questions about the
-  topics and solves simple sums.
+| English | Bahasa Indonesia |
+|---|---|
+| Home | Beranda |
+| Play | Main |
+| Learn | Belajar |
+| Me | Aku |
+| Start Playing | Mulai Bermain |
+| Hand Quiz | Kuis Tangan |
+| Lessons | Pelajaran |
+| Memory | Ingatan |
+| Daily Challenge | Tantangan Harian |
+| Ask Mewy | Tanya Mewy |
+| How AI Works | Cara Kerja AI |
+| My Stars | Bintangku |
+| Mewy's Closet | Lemari Mewy |
+| Settings | Pengaturan |
+| Parents & Teachers | Orang Tua & Guru |
+| Turn on camera | Nyalakan kamera |
+| Fix my mistakes | Perbaiki kesalahanku |
+| Read aloud | Bacakan |
 
-Every game also works with a mouse, a touch screen, or the keyboard (1 to 4 or
-A to D).
+## How it is built
 
-### Rewards and progress
-
-- Stars, stickers, and topic badges (bronze at 5, silver at 15, gold at 30 right
-  answers).
-- Finished rounds fill a bag with items. In **Mewy's Closet** the child trades
-  them for outfits and fur colors.
-- Golden Tickets are given the first time the child reaches a 3, 7, 14, or
-  30-day streak (+1, +2, +3, +5). The Home page shows the current streak,
-  whether today already counts, and the next gift.
-- Each topic with a gold badge unlocks a printable certificate. The child types
-  their name and prints it or saves it as a PDF (A4 landscape).
-- A weekly goal of 3 play days, a backup file for moving progress to another
-  device, and a PIN-protected **Parents & Teachers** corner that shows accuracy
-  per topic and the weakest topic.
-
-## The AI
+### The AI
 
 The app uses two AI techniques. Both run in the browser on the child's device,
 so no video, picture, or voice leaves the computer.
@@ -96,42 +445,30 @@ time and cannot say something unsafe. It refuses questions about personal
 information. Its `TutorReply` type leaves room to plug in a real LLM later
 without changing the UI.
 
-### Optional: LLM tutor ("Smart Mewy")
+With `MEWING_LLM_API_KEY` set in `backend/.env`, the backend answers tutor
+questions with an LLM instead ("Smart Mewy"). The same safety rules apply: a
+strict system prompt, a filter for unsafe content, and a short timeout. Any
+OpenAI-compatible endpoint works (OpenAI, Azure, OpenRouter, or a local
+server).
 
-With an API key, the backend answers tutor questions with an LLM. The same
-safety rules apply: a strict system prompt, a filter for unsafe content, and a
-short timeout. Without a key, Mewy uses the built-in rule-based answers.
+### Offline use and deployment
 
-```bash
-cd backend
-cp .env.example .env   # then add MEWING_LLM_API_KEY=...
-```
-
-Any OpenAI-compatible endpoint works (OpenAI, Azure, OpenRouter, or a local
-server). When the LLM is on, the tutor shows a "Smart Mewy" badge.
-
-### Install it / offline (PWA)
-
-The frontend is a Progressive Web App, so it can be installed from Chrome or
-Edge. The app shell is cached for offline use, and the AI model files are cached
-the first time the camera is used. When a new version is deployed, a bar offers
-to update, so a round in progress is never reloaded. Each page loads only when
-it is opened, which keeps the main JavaScript file at about 294 KB.
-
-### Deploy (GitHub Pages)
+The frontend is a Progressive Web App. The app shell is cached for offline use,
+and the AI model files are cached the first time the camera is used. When a new
+version is deployed, a bar offers to update, so a round in progress is never
+reloaded. Each page loads only when it is opened, which keeps the main
+JavaScript file at about 294 KB.
 
 `.github/workflows/deploy.yml` builds the frontend and publishes it to GitHub
 Pages on every push to `main`. Turn it on once in **Settings > Pages > Build and
-deployment > Source: GitHub Actions**. The site is served from
-`https://<user>.github.io/<repo>/`. Pages hosts only the frontend, so the games
-and the tutor use the in-browser logic there, and everything can still be
-played.
+deployment > Source: GitHub Actions**. Pages hosts only the frontend, so the
+games and the tutor run on the in-browser logic there.
 
 The same frontend is also deployed on Vercel (`frontend/vercel.json`). On both
 hosts, links without the `#` (for example `/quiz`) open `/#/quiz` instead of a
 404 page.
 
-## Architecture
+### Architecture
 
 ```
 Mewing-Academy/
@@ -144,7 +481,6 @@ Mewing-Academy/
 │   └── tutor/         #   tutor NLP + math solver
 ├── backend/           # Express 5 API (TypeScript, run via tsx)
 │   └── src/app.ts     #   /api/questions, /api/memory, /api/tutor, /api/config, /api/health
-├── docs/              # Instruction manual
 └── frontend/          # React 19 + Vite + TypeScript
     ├── src/vision/    #   MediaPipe hooks + pure finger classifier (unit tested)
     ├── src/components/#   Layout, CameraStage, ChoiceGrid, Sprite, Mewy mascot
@@ -159,47 +495,31 @@ call it stops asking for the rest of the visit, so a new round never waits on a
 missing backend. The backend makes the project a real client/server application
 and gives question and content logic room to move to the server later.
 
-## Accessibility and usability (HCI)
+### Accessibility and usability (HCI)
 
-All of these are on the Settings page:
+The accessibility features are described in [Settings](#7-settings). In short,
+the app offers two languages, four themes, a high-contrast theme, calm mode
+(which also follows the device's "reduce motion" setting), focus mode during
+games, reading questions, menus, and buttons aloud, an easy-to-read font, three
+text sizes, a color-blind helper, and a break reminder set by a grown-up.
 
-- Language switch for English and Bahasa Indonesia
-- Themes: Sky Blue (default), Mint Green, Sunset Peach, and Night Sky (dark)
-- A high-contrast theme in black and yellow
-- Calm mode, which turns off all motion. It follows the device's "reduce
-  motion" setting and can also be switched with one tap from the header
-- Focus mode: the moving background and the corner Mewy are hidden during the
-  Hand Quiz, Memory, and Daily Challenge
-- Reading menus and buttons aloud, for children who cannot read yet. Mewy says
-  the name of a menu item or button when it is pointed at, touched, or reached
-  with the keyboard. Larger menu icons help children find pages by picture
-- Reading questions aloud automatically, at slow, normal, or fast speed
-- An easy-to-read font (Atkinson Hyperlegible) in place of the pixel font
-- Three text sizes and a color-blind helper that puts a letter on every color
-- A break reminder after 15, 20, or 30 minutes, set by a grown-up
-- Full keyboard play, visible focus rings, a skip-to-content link, ARIA labels
-  and live regions, and shapes labeled by both color and name
-- A friendly error page instead of a blank screen, and plain messages when the
-  camera is blocked or missing
-- Sounds that can be turned off
+Beyond the settings, the whole app can be played with the keyboard. It has
+visible focus rings, a skip-to-content link, ARIA labels and live regions, and
+shapes labeled by both color and name. When something breaks, a friendly error
+page appears instead of a blank screen, and a blocked or missing camera gets a
+plain message.
 
 Latest check on the live site (29 Nov 2026): Lighthouse gives 100 for
 accessibility, best practices, and SEO on mobile and desktop. axe-core 4.10
 (WCAG 2.2 AA) reports one issue: the language button's accessible name
 ("Language") does not include its visible text ("EN" or "ID").
 
-## Tech notes
-
-- No tracking and no accounts.
-- Progress (stars, streak) is stored only in the browser.
-- Fonts and AI model files are served from the site itself, not from a CDN.
-
-## Project context (coursework)
+### Project context (coursework)
 
 The project was built against three criteria:
 
 1. **Communicating the proposed AI technique for a problem in a professional
-   context.** See the "How AI Works" page in the app and the AI table above.
+   context.** See the "How AI Works" page in the app and [The AI](#the-ai).
 2. **Working together as a group.** The memory game ("how many apples, what
    color") came from a teammate's idea, and the shared module keeps game logic
    in one place so several people could work on it at once.
@@ -207,7 +527,7 @@ The project was built against three criteria:
    logic in `shared/` runs both the API and the offline fallback in the
    browser, and the vision classifier is kept separate and unit tested.
 
-## Tests
+### Tests
 
 `npm test` runs 181 tests (145 frontend, 36 backend).
 
