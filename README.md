@@ -121,7 +121,7 @@ The Hand Quiz, Memory, and Daily Challenge all accept finger answers.
 
 | Fingers up | Answer |
 |---|---|
-| 1 (index finger) | A |
+| 1 | A |
 | 2 | B |
 | 3 | C |
 | 4 | D |
@@ -162,8 +162,8 @@ During the quiz:
 - **Hint** (the light bulb) crosses out one wrong answer. It can be used once
   per round.
 - With boss battles on, each right answer knocks down part of a boss.
-- After a wrong answer, **Why?** explains the right answer and links to the
-  lesson.
+- **Why?** explains the right answer and links to the lesson. It opens by
+  itself after a wrong answer.
 
 At the end of the round you see the score, the list of answers (**My answers**),
 and the items you earned. If the child scored 80% or more, Mewy suggests the
@@ -181,9 +181,9 @@ Lessons are short picture lessons on an island map, one island per topic.
 
 1. Open **Learn > Lessons** and pick a topic, then a lesson.
 2. Move through the steps with **Next**. **Read to me** reads the step aloud.
-3. **Want to know more?** shows extra detail, and **Common mistakes** lists
-   errors children often make.
-4. The lesson ends with a **Quick check** question.
+3. **Want to know more?** shows extra detail. Near the end, **Common mistakes**
+   lists errors children often make.
+4. Most lessons end with a **Quick check** question.
 5. **Practice in the quiz** opens a Hand Quiz on the same topic.
 
 Five right answers in a topic plant a flag on its island. Each island also has
@@ -201,8 +201,9 @@ score of 80% or more.
 #### Daily Challenge
 
 Five mixed questions from different topics, the same for every player on the
-same day. Finishing them gives 2 bonus stars. You can play it once a day; after
-that the page says "Done for today!".
+same day. Finishing them gives 2 bonus stars, once a day. After that the page says
+"Done for today!", and **Play again** replays the same questions without the
+bonus.
 
 #### Ask Mewy
 
@@ -232,6 +233,7 @@ camera game.
 |---|---|
 | Stars | 1 star for each right answer, 2 bonus stars for the Daily Challenge, 1 bonus star for every 5 right camera answers |
 | Topic badges | Bronze at 5, silver at 15, gold at 30 right answers in a topic |
+| Hand Hero badge | Bronze at 5, silver at 25, gold at 50 right answers given with the camera, shown on My Stars |
 | Certificate | Unlocks with the gold badge. On **My Stars**, open the topic's **Certificate**, type the child's name, then **Print / Save as PDF** (A4 landscape) |
 | Stickers | For milestones such as the first right answer, beating a boss, playing 3 days in a row, or trying all 16 topics. They are kept in the **Sticker book** on My Stars |
 | Bag items | Finishing a round gives 1 item, 80% or more gives 2, a perfect round gives 3. Each topic has its own item (for example a Crayon for Colors), Memory gives Memory Crystals, and the Daily Challenge gives Golden Tickets |
@@ -251,15 +253,14 @@ Cat (7), Grown-up Cat (14), and Legend Cat (30).
 
 #### Mewy's Closet
 
-Open **Me > Mewy's Closet** to dress Mewy. Outfits and fur colors are bought
-with bag items: press **Buy**, check the price, then **Yes, buy**. Fur colors
-also need a certain number of stars before they can be bought. Press **Wear**
-to put an item on Mewy.
+Open **Me > Mewy's Closet** to dress Mewy. Outfits are bought with bag items
+and fur colors with Golden Tickets: press **Buy**, check the price, then
+**Yes, buy**. Press **Wear** to put an item on Mewy.
 
 ### 7. Settings
 
 Open **Me > Settings**. Settings are saved in the browser and stay after the
-page is closed. They are split into five tabs.
+page is closed. They are split into five tabs: Display, Sound, Play, Save, and Help.
 
 **Display**
 
@@ -294,7 +295,7 @@ page is closed. They are split into five tabs.
 | Color-blind helper | Puts the first letter of the color on colored shapes (R for red, B for blue) |
 | Ask before leaving a round | Asks the child to confirm before leaving a quiz halfway, so answers are not lost by accident |
 
-**Help** explains each setting in plain words.
+**Help** has tips for using the camera and for the games.
 
 **Save** holds the backup buttons (see [section 9](#9-saving-and-moving-progress))
 and **Restore default settings**, which resets the settings but keeps progress,
@@ -362,7 +363,7 @@ The parent PIN is not included in the backup.
 | "The camera is busy in another app" | Close Zoom, Teams, or any other app using the camera, then try again |
 | "I cannot see your hand yet" | Move the hand into the middle of the picture, turn on a light in front of the child, and keep the background plain |
 | The wrong letter is picked | Spread the fingers apart, face the palm to the camera, and keep the thumb folded. Choose a slower hold time in Settings |
-| "Too many fingers" | Only one hand should be in front of the camera |
+| "Too many fingers" | The question has fewer than 4 answers, so show fewer fingers. A fist also shows this message |
 | No sound when reading aloud | Check that the device is not muted and that **Sounds** is on. Some browsers need a tap on the page before they will speak |
 | "Oops! Mewy tripped." | Press **Reload**. Stars are safe |
 | Stars disappeared | The browser data was probably cleared. Load a backup if you made one |
@@ -374,7 +375,7 @@ You need Node.js 20 or newer.
 ```bash
 git clone https://github.com/StevenWidinata/Mewing-Academy.git
 cd Mewing-Academy
-npm run setup   # installs both apps and downloads the camera AI models (about 11 MB)
+npm run setup   # installs both apps and downloads the hand-tracking model (about 7.5 MB)
 npm run dev     # starts the website and the server together
 ```
 
@@ -440,8 +441,8 @@ so no video, picture, or voice leaves the computer.
 An adaptive level rule sits on top: 80% or more in a round suggests the next
 level, and 40% or less suggests an easier one.
 
-Mewy's answers are all pre-written, so the tutor gives the same answer every
-time and cannot say something unsafe. It refuses questions about personal
+Mewy's answers are all pre-written by the team, so the tutor gives the same
+answer every time and only says what was written for it. It refuses questions about personal
 information. Its `TutorReply` type leaves room to plug in a real LLM later
 without changing the UI.
 
