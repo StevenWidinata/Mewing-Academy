@@ -360,6 +360,7 @@ The parent PIN is not included in the backup.
 | "Camera is off" after pressing Turn on camera | The browser blocked the camera. Click the camera or lock icon in the address bar, allow the camera, and reload the page |
 | "Camera needs a secure (https://) link" | Open the app with an `https://` address, or with `http://localhost` when running it yourself |
 | "No camera found on this device" | Connect a webcam, or answer by tapping |
+| "The camera AI could not start on this device" | The device or browser cannot run the hand-tracking model. Try Chrome or Edge on a laptop, or answer by tapping |
 | "The camera is busy in another app" | Close Zoom, Teams, or any other app using the camera, then try again |
 | "I cannot see your hand yet" | Move the hand into the middle of the picture, turn on a light in front of the child, and keep the background plain |
 | The wrong letter is picked | Spread the fingers apart, face the palm to the camera, and keep the thumb folded. Choose a slower hold time in Settings |
@@ -458,7 +459,7 @@ The frontend is a Progressive Web App. The app shell is cached for offline use,
 and the AI model files are cached the first time the camera is used. When a new
 version is deployed, a bar offers to update, so a round in progress is never
 reloaded. Each page loads only when it is opened, which keeps the main
-JavaScript file at about 294 KB.
+JavaScript file at about 296 KB.
 
 `.github/workflows/deploy.yml` builds the frontend and publishes it to GitHub
 Pages on every push to `main`. Turn it on once in **Settings > Pages > Build and
