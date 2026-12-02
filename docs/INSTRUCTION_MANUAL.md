@@ -63,8 +63,9 @@ The menu bar at the top has four groups:
 |---|---|
 | Home | The start page, the streak card, and Mewy's suggestion for what to play next |
 | Play | Hand Quiz, Memory, Daily Challenge |
-| Learn | Lessons, Ask Mewy, How AI Works |
-| Me | My Stars, Mewy's Closet, Settings |
+| Learn | Lessons, Ask Mewy, How AI Works, About |
+| Me | Mewy's Closet, My Stars, Settings |
+| Parents & Teachers | The grown-up corner (see [section 8](#8-parents--teachers-corner)) |
 
 On a phone the groups are behind the **Menu** button.
 
@@ -76,7 +77,7 @@ The header also has three small controls:
 - The language button shows **EN** or **ID** with a flag. Press it to switch
   between English and Bahasa Indonesia.
 
-The **Parents & Teachers** link is at the bottom of every page.
+The **Parents & Teachers** link is also at the bottom of every page.
 
 Keyboard users can press Tab once on any page to reach **Skip to content**,
 which jumps past the menu.
@@ -89,7 +90,8 @@ The Hand Quiz, Memory, and Daily Challenge all accept finger answers.
 2. The browser asks for permission to use the camera. Choose **Allow**.
 3. The first time, a short practice asks the child to show 1, 2, 3, then 4
    fingers. It can be skipped with **Skip practice**.
-4. Hold one hand up, palm facing the camera, about an arm's length away.
+4. Hold one hand up like a high-five, palm facing the camera, about one big
+   step away from it.
 
 | Fingers up | Answer |
 |---|---|
@@ -158,7 +160,10 @@ Lessons are short picture lessons on an island map, one island per topic.
 4. The lesson ends with a **Quick check** question.
 5. **Practice in the quiz** opens a Hand Quiz on the same topic.
 
-Five right answers in a topic plant a flag on its island.
+Five right answers in a topic plant a flag on its island. Each island also has
+three level stars, one each for Easy, Medium, and Hard. A level star lights up
+after a Hand Quiz round of at least 5 questions on that topic and level with a
+score of 80% or more.
 
 ### Memory
 
@@ -183,6 +188,11 @@ answer. Mewy will not talk about personal information.
 On the public websites Mewy uses its built-in answers. A "Smart Mewy" badge
 appears only when the project runs with its own server and an AI key (see
 [section 11](#11-running-the-project-on-your-own-computer)).
+
+### About
+
+The About page explains who the app is for and how it keeps children safe. It
+is written for children and grown-ups to read together.
 
 ### How AI Works
 
