@@ -46,7 +46,12 @@ const TX = {
     'Isi kuesioner lengkap dan bantu kami membuat Mewing Academy lebih baik.',
   ),
   surveyBtn: T('Open the questionnaire', 'Buka kuesioner'),
+  qrAlt: T('QR code for the Mewing Academy questionnaire', 'Kode QR kuesioner Mewing Academy'),
+  qrScan: T('Or scan with a phone', 'Atau pindai dengan HP'),
 };
+
+/** QR code of FEEDBACK_FORM.surveyUrl; replace public/survey-qr.svg if that link changes. */
+const QR_SRC = `${import.meta.env.BASE_URL}survey-qr.svg`;
 
 type Status = 'idle' | 'sending' | 'sent' | 'offline' | 'failed';
 
@@ -131,11 +136,17 @@ export function FeedbackPage() {
 
       {FEEDBACK_FORM.surveyUrl && (
         <div className="card feedback__survey">
-          <h2>📝 {TX.surveyTitle[L]}</h2>
-          <p>{TX.survey[L]}</p>
-          <a className="btn btn--secondary" href={FEEDBACK_FORM.surveyUrl} target="_blank" rel="noopener noreferrer">
-            {TX.surveyBtn[L]} ↗
-          </a>
+          <div className="feedback__survey-text">
+            <h2>📝 {TX.surveyTitle[L]}</h2>
+            <p>{TX.survey[L]}</p>
+            <a className="btn btn--secondary" href={FEEDBACK_FORM.surveyUrl} target="_blank" rel="noopener noreferrer">
+              {TX.surveyBtn[L]} ↗
+            </a>
+          </div>
+          <figure className="feedback__qr">
+            <img src={QR_SRC} alt={TX.qrAlt[L]} width={140} height={140} />
+            <figcaption>{TX.qrScan[L]}</figcaption>
+          </figure>
         </div>
       )}
     </section>

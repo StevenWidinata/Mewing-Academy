@@ -4007,8 +4007,35 @@ main > section > h1:first-child::after {
 .feedback__survey {
   font-family: var(--font-read);
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+.feedback__survey-text {
+  display: grid;
   gap: 0.6rem;
   justify-items: start;
+}
+.feedback__qr {
+  margin: 0;
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  font-size: 0.85rem;
+}
+.feedback__qr img {
+  display: block;
+  border: 3px solid var(--ink);
+  background: #ffffff;
+}
+/* Nobody scans their own phone screen: hide the QR on small screens. */
+@media (max-width: 600px) {
+  .feedback__survey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feedback__qr {
+    display: none;
+  }
 }
 .feedback__survey h2 {
   margin: 0;
