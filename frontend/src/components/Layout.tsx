@@ -16,6 +16,7 @@ import { TitleScreen } from './TitleScreen';
 import { MobileMenu, NavBar } from './NavBar';
 import { ReadUiAloud } from './ReadUiAloud';
 import { isGameRoute } from '../lib/gameRoutes';
+import { isFeedbackReady } from '../lib/feedback';
 
 const STARTED_KEY = 'mewing.started';
 
@@ -97,6 +98,11 @@ export function Layout() {
         <p>
           <span className="chip"><NavLink to="/parents">👪 {tr('navParents')}</NavLink></span>
         </p>
+        {isFeedbackReady() && (
+          <p>
+            <span className="chip"><NavLink to="/feedback">💬 {tr('navFeedback')}</NavLink></span>
+          </p>
+        )}
         <p><span className="chip">Mewing Academy · 2026</span></p>
       </footer>
     </div>

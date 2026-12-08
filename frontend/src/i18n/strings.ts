@@ -248,6 +248,7 @@ export const STRINGS = {
   dailyDone: { en: 'Done for today! Come back tomorrow for new questions.', id: 'Selesai untuk hari ini! Kembali besok untuk soal baru.' },
   dailyBonus: { en: '+2 bonus stars!', id: '+2 bintang bonus!' },
   navParents: { en: 'Parents & Teachers', id: 'Orang Tua & Guru' },
+  navFeedback: { en: 'Feedback', id: 'Kritik & Saran' },
 
   // Break reminder
   breakTitle: { en: 'Stretch break time!', id: 'Waktunya istirahat!' },

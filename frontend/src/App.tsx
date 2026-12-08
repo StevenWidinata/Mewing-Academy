@@ -17,6 +17,7 @@ const AboutPage = page(() => import('./pages/AboutPage'), 'AboutPage');
 const CertificatePage = page(() => import('./pages/CertificatePage'), 'CertificatePage');
 const ClosetPage = page(() => import('./pages/ClosetPage'), 'ClosetPage');
 const DailyPage = page(() => import('./pages/DailyPage'), 'DailyPage');
+const FeedbackPage = page(() => import('./pages/FeedbackPage'), 'FeedbackPage');
 const HowAiPage = page(() => import('./pages/HowAiPage'), 'HowAiPage');
 const LessonDetailPage = page(() => import('./pages/LessonDetailPage'), 'LessonDetailPage');
 const LessonsPage = page(() => import('./pages/LessonsPage'), 'LessonsPage');
@@ -55,6 +56,7 @@ const router = createHashRouter([
           { path: 'how-ai', element: <HowAiPage /> },
           { path: 'about', element: <AboutPage /> },
           { path: 'settings', element: <SettingsPage /> },
+          { path: 'feedback', element: <FeedbackPage /> },
           { path: '*', element: <HomePage /> },
         ],
       },

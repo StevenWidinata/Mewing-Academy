@@ -105,6 +105,12 @@ The header also has three small controls:
 
 The **Parents & Teachers** link is also at the bottom of every page.
 
+The **Feedback** link (**Kritik & Saran**) at the bottom of every page opens a
+page with two boxes: what is missing or not working, and what we should add.
+Fill in at least one and press **Send**. Without internet the text stays on the
+device until **Send** works. The same page links to a 3-minute questionnaire
+(Google Form, in Bahasa Indonesia).
+
 Keyboard users can press Tab once on any page to reach **Skip to content**,
 which jumps past the menu.
 
@@ -399,6 +405,10 @@ npm run build   # builds the website for publishing
 - The camera picture is processed inside the browser. No video, picture, or
   sound is sent to a server or saved.
 - There are no accounts and no tracking.
+- Feedback is sent only when someone presses **Send** on the Feedback page. The
+  text goes to the team's Google Form, together with "website" or "app" and the
+  display language, and nothing else. Please do not write names or contact
+  details in it.
 - Stars, settings, and the parent PIN are stored only in the browser on this
   device.
 - The camera AI model and the fonts come from the Mewing Academy website
@@ -423,6 +433,7 @@ npm run build   # builds the website for publishing
 | Mewy's Closet | Lemari Mewy |
 | Settings | Pengaturan |
 | Parents & Teachers | Orang Tua & Guru |
+| Feedback | Kritik & Saran |
 | Turn on camera | Nyalakan kamera |
 | Fix my mistakes | Perbaiki kesalahanku |
 | Read aloud | Bacakan |
