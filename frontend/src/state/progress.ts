@@ -6,7 +6,8 @@ import { addMistake, removeMistake } from '../lib/mistakes';
 import { MAX_SESSIONS, type SessionLog } from '../lib/sessions';
 import { timeSticker, withEarnedStickers, type StickerId } from '../lib/stickers';
 import { giftsDue, passedGifts } from '../lib/streakGifts';
-import { addPlayDay, nextStreak } from '../lib/weekly';
+import { addPlayDay, localDay, nextStreak } from '../lib/weekly';
+import { cleanSaved } from './progressShape';
 import { HAND_BONUS_EVERY, canAfford, legacyOwned, payFrom, priceOf, unlockKeys, withBuyHints } from './rewards';
 
 export interface Progress {
@@ -56,13 +57,13 @@ function read(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const saved = JSON.parse(raw) as Partial<Progress>;
+      const saved = cleanSaved(JSON.parse(raw), EMPTY);
       const merged = { ...EMPTY, ...saved };
       // Saves from before level stars existed: rebuild them from the history.
       if (!saved.levelStars) merged.levelStars = levelStarsFrom(merged.sessions);
       // ...and play days for the weekly goal.
       if (!saved.playDays) {
-        merged.playDays = merged.sessions.reduce<string[]>((days, s) => addPlayDay(days, s.at.slice(0, 10)), []);
+        merged.playDays = merged.sessions.reduce<string[]>((days, s) => addPlayDay(days, localDay(new Date(s.at))), []);
         if (merged.lastPlayed) merged.playDays = addPlayDay(merged.playDays, merged.lastPlayed);
       }
       // ...and stickers already earned (quietly, without a pop-up for each).
@@ -91,20 +92,23 @@ const listeners = new Set<() => void>();
 
 // Queue of newly earned rewards, shown one by one as pop-ups.
 let toasts: string[] = gotWelcomeGift ? ['welcome:gift'] : [];
-if (gotWelcomeGift) {
+if (gotWelcomeGift) save(current);
+const toastListeners = new Set<() => void>();
+
+/** Saves without throwing: a full or blocked storage must not break the game in progress. */
+function save(p: Progress) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(current));
-  } catch {
-    /* ignore */
+    localStorage.setItem(KEY, JSON.stringify(p));
+  } catch (err) {
+    console.warn('[progress] could not save:', err);
   }
 }
-const toastListeners = new Set<() => void>();
 
 function write(raw: Progress) {
   const next = { ...raw, stickers: withEarnedStickers(raw), buyHints: withBuyHints(raw) };
   const before = new Set(unlockKeys(current));
   current = next;
-  localStorage.setItem(KEY, JSON.stringify(next));
+  save(next);
   listeners.forEach((l) => l());
   const fresh = unlockKeys(next).filter((k) => !before.has(k));
   if (fresh.length) {
@@ -113,7 +117,8 @@ function write(raw: Progress) {
   }
 }
 
-export const today = () => new Date().toISOString().slice(0, 10);
+/** Today on the child's own calendar (not UTC), so a new day starts at their midnight. */
+export const today = () => localDay(new Date());
 
 export function recordAnswer(topic: TopicId, correct: boolean, byHand = false) {
   const prev = current;
@@ -122,7 +127,9 @@ export function recordAnswer(topic: TopicId, correct: boolean, byHand = false) {
   const handBonus = handAnswers > prev.handAnswers && handAnswers % HAND_BONUS_EVERY === 0 ? 1 : 0;
   const topicStats = prev.byTopic[topic] ?? { correct: 0, total: 0 };
   const now = today();
-  const { streak, shieldWeek } = nextStreak(prev, now);
+  // Saves from before local days could hold a UTC day that is "tomorrow" here
+  // (in the evening west of UTC): count that as today, not as a broken streak.
+  const { streak, shieldWeek } = nextStreak(prev.lastPlayed && prev.lastPlayed > now ? { ...prev, lastPlayed: now } : prev, now);
   // Streak gifts: Golden Tickets the first time each milestone is reached.
   const gifts = giftsDue(streak, prev.streakGifts);
   const giftTickets = gifts.reduce((n, g) => n + g.tickets, 0);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addPlayDay, nextStreak, playedThisWeek, shieldReady, weekDays, weekStart } from './weekly';
+import { addPlayDay, nextStreak, playedThisWeek, shieldReady, weekDays, weekStart, localDay } from './weekly';
 
 // 2026-11-18 is a Wednesday.
 const WED = '2026-11-18';
@@ -46,5 +46,13 @@ describe('streak shield', () => {
   it('does nothing when already played today', () => {
     const s = { lastPlayed: WED, streak: 3, shieldWeek: null };
     expect(nextStreak(s, WED)).toMatchObject(s);
+  });
+});
+
+describe('localDay', () => {
+  it('uses the local calendar, not UTC', () => {
+    // 23:30 local time on 1 Dec is still 1 Dec, whatever the time zone.
+    expect(localDay(new Date(2026, 11, 1, 23, 30))).toBe('2026-12-01');
+    expect(localDay(new Date(2026, 0, 5, 0, 5))).toBe('2026-01-05');
   });
 });

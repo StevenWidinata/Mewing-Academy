@@ -31,8 +31,9 @@ const TREND = {
 };
 const KIND_ICON: Record<Insight['kind'], string> = { focus: '🎯', strength: '💪', habit: '🗓️' };
 
+/** Formats a local day ("2026-12-28") or a full ISO time (shown on the local day it happened). */
 const fmtDay = (iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) =>
-  new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', opts);
+  new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', opts);
 const p100 = (x: number) => Math.round(x * 100);
 
 export function ParentsPage() {
