@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import { copyFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
@@ -25,11 +26,51 @@ function spaFallback(): Plugin {
   };
 }
 
+/**
+ * Content Security Policy, added to the built index.html as a <meta> tag so it
+ * also protects GitHub Pages, which cannot send headers. Build only: the dev
+ * server needs inline scripts for hot reload. frame-ancestors only works as a
+ * header, so vercel.json sends that part.
+ * - 'wasm-unsafe-eval': the on-device hand AI is WebAssembly.
+ * - style 'unsafe-inline': React style={} attributes.
+ * - data: fonts and images: Vite inlines small font files, and the paw cursor is an SVG data URL.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self' blob:",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+function cspMeta(): Plugin {
+  return {
+    name: 'csp-meta',
+    apply: 'build',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }],
+  };
+}
+
+/**
+ * The AI wasm and model keep the same file names across MediaPipe versions, so
+ * their offline cache is named after the version: an upgrade then never pairs
+ * new JavaScript with old cached wasm.
+ */
+const mediapipeVersion = (JSON.parse(readFileSync(new URL('./node_modules/@mediapipe/tasks-vision/package.json', import.meta.url), 'utf8')) as { version: string }).version;
+
 // https://vite.dev/config/
 export default defineConfig({
   base,
   plugins: [
     react(),
+    cspMeta(),
     spaFallback(),
     VitePWA({
       // A new version waits until the child taps "Update" (UpdatePrompt), so a
@@ -53,14 +94,16 @@ export default defineConfig({
       workbox: {
         // App shell (JS/CSS/HTML/fonts) is precached. The big AI models and
         // wasm are cached at runtime the first time the camera is used.
-        globPatterns: ['**/*.{js,css,html,woff,woff2,svg}'],
+        // woff2 only: every browser with service workers reads it, so the .woff
+        // copies (fallbacks for very old browsers) are not worth caching.
+        globPatterns: ['**/*.{js,css,html,woff2,svg}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.includes('/models/') || url.pathname.includes('/wasm/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'mewing-ai-assets',
+              cacheName: `mewing-ai-assets-${mediapipeVersion}`,
               expiration: { maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
             },
