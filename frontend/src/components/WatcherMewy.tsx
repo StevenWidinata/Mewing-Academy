@@ -12,7 +12,10 @@ export function WatcherMewy() {
       if (!r) return;
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
-      setLook({ x: Math.abs(dx) < 40 ? 0 : Math.sign(dx), y: Math.abs(dy) < 40 ? 0 : Math.sign(dy) });
+      const x = Math.abs(dx) < 40 ? 0 : Math.sign(dx);
+      const y = Math.abs(dy) < 40 ? 0 : Math.sign(dy);
+      // Same direction as before: keep the old object so React skips the re-render.
+      setLook((prev) => (prev.x === x && prev.y === y ? prev : { x, y }));
     };
     window.addEventListener('pointermove', onMove);
     return () => window.removeEventListener('pointermove', onMove);

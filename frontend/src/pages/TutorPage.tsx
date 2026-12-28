@@ -49,9 +49,16 @@ export function TutorPage() {
     noteTutorQuestion();
     setInput('');
     setBusy(true);
-    const reply = await askTutor(text, settings.lang);
-    setMessages((m) => [...m, { from: 'mewy', text: reply.reply, confidence: reply.confidence, intent: reply.intent, lesson: reply.lesson, more: reply.more }]);
-    setBusy(false);
+    try {
+      const reply = await askTutor(text, settings.lang);
+      setMessages((m) => [...m, { from: 'mewy', text: reply.reply, confidence: reply.confidence, intent: reply.intent, lesson: reply.lesson, more: reply.more }]);
+    } catch (err) {
+      // Never leave the Send button stuck: show Mewy's "not sure" answer instead.
+      console.warn('[tutor] reply failed:', err);
+      setMessages((m) => [...m, { from: 'mewy', text: '', intent: 'unknown', confidence: 0 }]);
+    } finally {
+      setBusy(false);
+    }
     requestAnimationFrame(() => listRef.current?.scrollTo(0, listRef.current.scrollHeight));
   };
   const send = (e: React.FormEvent) => {
