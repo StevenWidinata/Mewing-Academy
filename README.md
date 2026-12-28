@@ -449,7 +449,8 @@ without changing the UI.
 
 With `MEWING_LLM_API_KEY` set in `backend/.env`, the backend answers tutor
 questions with an LLM instead ("Smart Mewy"). The same safety rules apply: a
-strict system prompt, a filter for unsafe content, and a short timeout. Any
+strict system prompt, a filter for unsafe content and links, a short timeout,
+and a limit of 20 questions a minute per device, which keeps LLM costs down. Any
 OpenAI-compatible endpoint works (OpenAI, Azure, OpenRouter, or a local
 server).
 
