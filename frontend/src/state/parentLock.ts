@@ -149,13 +149,14 @@ export const unlock = () => sessionStorage.setItem(UNLOCK_KEY, '1');
 export const lock = () => sessionStorage.removeItem(UNLOCK_KEY);
 
 // ---- slow down guessing: 5 wrong tries -> wait 30 s ----
+// Kept in localStorage (not per tab), so opening a new tab does not reset the wait.
 interface Fails {
   count: number;
   until: number;
 }
 function readFails(): Fails {
   try {
-    return { count: 0, until: 0, ...(JSON.parse(sessionStorage.getItem(FAILS_KEY) ?? '{}') as Partial<Fails>) };
+    return { count: 0, until: 0, ...(JSON.parse(localStorage.getItem(FAILS_KEY) ?? '{}') as Partial<Fails>) };
   } catch {
     return { count: 0, until: 0 };
   }
@@ -168,7 +169,11 @@ export function noteFailure(now = Date.now()) {
   const f = readFails();
   const count = f.count + 1;
   const next = count >= MAX_TRIES ? { count: 0, until: now + LOCKOUT_MS } : { count, until: f.until };
-  sessionStorage.setItem(FAILS_KEY, JSON.stringify(next));
+  try {
+    localStorage.setItem(FAILS_KEY, JSON.stringify(next));
+  } catch {
+    /* storage full or blocked: no lockout rather than a crash */
+  }
 }
 
-export const clearFailures = () => sessionStorage.removeItem(FAILS_KEY);
+export const clearFailures = () => localStorage.removeItem(FAILS_KEY);

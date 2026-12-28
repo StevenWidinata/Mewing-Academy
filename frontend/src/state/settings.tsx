@@ -7,10 +7,12 @@ import { HOLD_SPEEDS, type HoldSpeed } from './holdSpeed';
 import { ROUND_SIZES, type RoundSize } from './roundSize';
 import { setSfxVolume } from '../lib/sound';
 import { SPEECH_RATES, setSpeechRate, type SpeechRate } from '../lib/speak';
+import { cleanSaved } from './progressShape';
 
 export type ThemeId = 'sky' | 'night' | 'mint' | 'sunset';
 const THEME_IDS: readonly ThemeId[] = ['sky', 'night', 'mint', 'sunset'];
 export type TextSize = 'normal' | 'large' | 'xlarge';
+const TEXT_SIZES: readonly TextSize[] = ['normal', 'large', 'xlarge'];
 
 export interface Settings {
   lang: Lang;
@@ -95,14 +97,18 @@ function load(): Settings {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       // fingerMode was removed (count mode only); drop it from old saves.
-      const { fingerMode: _removed, ...saved } = JSON.parse(raw) as Partial<Settings> & { fingerMode?: unknown };
+      // Every field must have the right type (a backup file can hold anything).
+      const { fingerMode: _removed, ...saved } = cleanSaved(JSON.parse(raw), DEFAULTS) as Partial<Settings> & { fingerMode?: unknown };
       const merged = { ...DEFAULTS, ...saved };
+      if (merged.lang !== 'en' && merged.lang !== 'id') merged.lang = DEFAULTS.lang;
+      if (!TEXT_SIZES.includes(merged.textSize)) merged.textSize = DEFAULTS.textSize;
       // The Purple Night theme was removed: old saves move to Sky Blue.
       if (!THEME_IDS.includes(merged.theme)) merged.theme = DEFAULTS.theme;
       if (!ROUND_SIZES.includes(merged.roundSize)) merged.roundSize = DEFAULTS.roundSize;
       if (!HOLD_SPEEDS.includes(merged.holdSpeed)) merged.holdSpeed = DEFAULTS.holdSpeed;
       if (!BREAK_CHOICES.includes(merged.breakMinutes)) merged.breakMinutes = DEFAULTS.breakMinutes;
       merged.sfxVolume = volume(merged.sfxVolume, DEFAULTS.sfxVolume);
+      merged.musicVolume = volume(merged.musicVolume, DEFAULTS.musicVolume);
       if (!SPEECH_RATES.includes(merged.speechRate)) merged.speechRate = DEFAULTS.speechRate;
       for (const k of BOOL_KEYS) if (typeof merged[k] !== 'boolean') merged[k] = DEFAULTS[k];
       return merged;
@@ -155,7 +161,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(settings));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(settings));
+    } catch (err) {
+      // Full or blocked storage: keep playing with the settings in memory.
+      console.warn('[settings] could not save:', err);
+    }
     const root = document.documentElement;
     root.lang = settings.lang;
     root.dataset.theme = settings.theme;

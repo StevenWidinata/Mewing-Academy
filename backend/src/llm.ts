@@ -36,12 +36,19 @@ interface ChatResponse {
 }
 
 // Light post-filter: block replies that leak unsafe content despite the prompt.
-const UNSAFE_RE = /\b(kill|gun|sex|suicide|drug|http|www\.|password)\b/i;
+// Word stems match plurals too ("guns", "drugs"); links are caught with or
+// without a scheme ("https://", "www.", "example.com/").
+const UNSAFE_WORDS_RE = /\b(kill\w*|guns?|sex\w*|suicid\w*|drugs?|passwords?)\b/i;
+const LINK_RE = /https?:|www\.|\b[a-z0-9-]+\.(com|net|org|io|id|co|xyz|ly)\b/i;
 
-function sanitize(text: string): string | null {
+export function sanitize(text: string): string | null {
+  if (UNSAFE_WORDS_RE.test(text) || LINK_RE.test(text)) return null;
+  return trimReply(text);
+}
+
+function trimReply(text: string): string | null {
   const trimmed = text.trim();
   if (!trimmed || trimmed.length > MAX_REPLY_CHARS * 2) return null;
-  if (UNSAFE_RE.test(trimmed)) return null;
   return trimmed.slice(0, MAX_REPLY_CHARS);
 }
 

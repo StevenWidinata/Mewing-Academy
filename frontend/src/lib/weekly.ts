@@ -1,6 +1,8 @@
 /**
- * Weekly goal and streak shield. Days are YYYY-MM-DD strings (the same UTC
- * days the progress store already uses). Pure, so it is unit tested.
+ * Weekly goal and streak shield. Days are YYYY-MM-DD strings of the child's
+ * local calendar (see localDay). The day maths below runs in UTC only so that
+ * daylight-saving changes never make a day 23 or 25 hours long. Pure, so it is
+ * unit tested.
  */
 
 /** Days to play each week (Monday to Sunday). */
@@ -10,6 +12,12 @@ export const MAX_PLAY_DAYS = 28;
 
 const toDate = (day: string) => new Date(`${day}T00:00:00Z`);
 const toDay = (d: Date) => d.toISOString().slice(0, 10);
+
+/** The local calendar day of a moment, as YYYY-MM-DD (UTC would start a new day at 7 am in Jakarta). */
+export function localDay(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 
 export function addDays(day: string, n: number): string {
   const d = toDate(day);

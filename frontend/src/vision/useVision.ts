@@ -59,6 +59,31 @@ const BASE = import.meta.env.BASE_URL;
 const WASM_PATH = `${BASE}wasm`;
 
 /**
+ * One hand landmarker for the whole visit, shared by every page with a camera.
+ * Making a new one per page would leave the old WASM instance and GPU context
+ * behind each time (browsers allow only a few WebGL contexts), and it would
+ * also make every camera start slow.
+ */
+let sharedHand: Promise<HandLandmarker> | null = null;
+function getHandLandmarker(): Promise<HandLandmarker> {
+  sharedHand ??= (async () => {
+    // Reuse the background download if it finished (or join it if it is running).
+    const [fileset, bytes] = await Promise.all([FilesetResolver.forVisionTasks(WASM_PATH), preloadHandModel(true)]);
+    return createWithFallback((delegate) =>
+      HandLandmarker.createFromOptions(fileset, {
+        baseOptions: bytes ? { modelAssetBuffer: bytes.slice(), delegate } : { modelAssetPath: HAND_MODEL_URL, delegate },
+        runningMode: 'VIDEO',
+        numHands: 1,
+      }),
+    );
+  })().catch((err: unknown) => {
+    sharedHand = null; // let the next start try again
+    throw err;
+  });
+  return sharedHand;
+}
+
+/**
  * Owns the webcam stream and the MediaPipe hand landmarker. Everything runs
  * on-device; the frame data never leaves the browser. `start`/`stop` are
  * exposed so the camera is only on when a child is actually playing.
@@ -71,12 +96,19 @@ export function useVision({ onFrame }: Options) {
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastVideoTime = useRef(-1);
+  // Each start() gets a number; stop() (or a newer start) makes it stale, so a
+  // start that is still waiting for the camera or model gives up instead of
+  // turning the camera on after the child already turned it off.
+  const attemptRef = useRef(0);
+  const startingRef = useRef(false);
   const onFrameRef = useRef(onFrame);
   useEffect(() => {
     onFrameRef.current = onFrame;
   }, [onFrame]);
 
   const stop = useCallback(() => {
+    attemptRef.current += 1;
+    startingRef.current = false;
     if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -108,7 +140,8 @@ export function useVision({ onFrame }: Options) {
   }, []);
 
   const start = useCallback(async () => {
-    if (status === 'loading' || status === 'running') return;
+    // The ref also blocks a fast double tap before React re-renders with 'loading'.
+    if (startingRef.current || status === 'loading' || status === 'running') return;
     // Browsers only expose the camera on HTTPS or localhost. Opening the dev
     // server from a phone via http://192.168.x.x makes mediaDevices undefined.
     if (!window.isSecureContext) {
@@ -119,6 +152,9 @@ export function useVision({ onFrame }: Options) {
       setStatus('nocamera');
       return;
     }
+    const attempt = ++attemptRef.current;
+    const stale = () => attempt !== attemptRef.current;
+    startingRef.current = true;
     setStatus('loading');
     try {
       // Ask for the camera first so permission/hardware problems are reported
@@ -137,40 +173,43 @@ export function useVision({ onFrame }: Options) {
           throw err;
         }
       }
+      if (stale()) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
 
       try {
-        if (!handRef.current) {
-          // Reuse the background download if it finished (or join it if it is running).
-          const [fileset, bytes] = await Promise.all([FilesetResolver.forVisionTasks(WASM_PATH), preloadHandModel(true)]);
-          handRef.current = await createWithFallback((delegate) =>
-            HandLandmarker.createFromOptions(fileset, {
-              baseOptions: bytes ? { modelAssetBuffer: bytes.slice(), delegate } : { modelAssetPath: HAND_MODEL_URL, delegate },
-              runningMode: 'VIDEO',
-              numHands: 1,
-            }),
-          );
-        }
+        handRef.current ??= await getHandLandmarker();
       } catch (err) {
         stream.getTracks().forEach((track) => track.stop());
+        if (stale()) return;
         streamRef.current = null;
         setStatus('error');
         console.warn('[vision] model load failed:', err);
         return;
       }
 
+      if (stale()) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       const video = videoRef.current;
       if (!video) throw new Error('No video element');
       video.srcObject = stream;
       await video.play();
+      if (stale()) return; // stop() already released the stream
       setStatus('running');
       lastVideoTime.current = -1;
       rafRef.current = requestAnimationFrame(() => loopRef.current());
     } catch (err) {
+      if (stale()) return;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       setStatus(classifyCameraError(err));
       console.warn('[vision] start failed:', err);
+    } finally {
+      if (!stale()) startingRef.current = false;
     }
   }, [status]);
 

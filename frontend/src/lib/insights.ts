@@ -1,5 +1,6 @@
 import type { Difficulty, Text, TopicId } from '../../../shared/types';
 import type { SessionLog } from './sessions';
+import { localDay } from './weekly';
 
 /**
  * Turns the play history into things a parent can act on: activity per day,
@@ -13,7 +14,8 @@ export const WEAK_BELOW = 0.6;
 const TREND_STEP = 0.15; // a 15-point change counts as a real trend
 
 export const pct = (correct: number, total: number) => (total ? correct / total : 0);
-const dayKey = (iso: string) => iso.slice(0, 10);
+/** The child's local day a session finished on (sessions store UTC times). */
+const dayKey = (iso: string) => localDay(new Date(iso));
 
 export interface DayActivity {
   date: string; // YYYY-MM-DD
